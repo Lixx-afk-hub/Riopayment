@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bayar via Dana • GoPay • OVO</title>
+  <style>
+    :root{
+      --bg-gradient: linear-gradient(135deg, #56CCF2, #2F80ED);
+      --card-gradient: linear-gradient(135deg, #FDC830, #F37335);
+      --accent:#FF5C5C;
+      --accent-hover:#FF8787;
+      --muted:#f0f0f0;
+      --toast-bg:#fff;
+      --toast-color:#222;
+      color-scheme: light;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg-gradient);
+      color:#fff;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+    .wrap{
+      width:100%;
+      max-width:520px;
+      background: rgba(255,255,255,0.08);
+      border-radius:16px;
+      padding:24px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+      text-align:center;
+      animation: fadeIn 1s ease;
+    }
+    @keyframes fadeIn {
+      from {opacity:0; transform: translateY(20px);}
+      to {opacity:1; transform: translateY(0);}
+    }
+    h1{
+      margin:0 0 12px 0;
+      font-size:24px;
+      font-weight:700;
+      background: linear-gradient(90deg,#FFD700,#FF69B4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    p.lead{
+      margin:0 0 24px 0;
+      color:var(--muted);
+      font-size:15px;
+    }
+    .number-box{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin-bottom:20px;
+    }
+    .num{
+      font-family: 'Courier New', monospace;
+      background: rgba(255,255,255,0.2);
+      padding:12px 16px;
+      border-radius:12px;
+      font-size:18px;
+      user-select: all;
+      flex:1;
+      color:#fff;
+      transition: transform .2s;
+    }
+    .num:hover{
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+    .copy-btn{
+      background: var(--accent);
+      border:none;
+      color:#fff;
+      padding:10px 16px;
+      border-radius:12px;
+      cursor:pointer;
+      font-weight:600;
+      transition: background .2s, transform .2s;
+    }
+    .copy-btn:hover{
+      background: var(--accent-hover);
+      transform: scale(1.05);
+    }
+    .methods{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:12px;
+      margin-bottom:20px;
+    }
+    .method{
+      background: var(--card-gradient);
+      padding:14px;
+      border-radius:14px;
+      text-align:center;
+      cursor:pointer;
+      border:2px solid rgba(255,255,255,0.1);
+      transition: transform .2s, box-shadow .2s, filter .2s;
+      user-select:none;
+      color:#fff;
+      font-weight:600;
+    }
+    .method:hover{
+      transform: translateY(-6px);
+      box-shadow:0 12px 25px rgba(0,0,0,0.4);
+      filter: brightness(1.15);
+    }
+    .method .label{ font-size:13px; color:rgba(255,255,255,0.7); margin-bottom:6px; }
+    .method .brand{ font-size:16px; font-weight:700; }
+    .note{
+      margin-top:8px;
+      color:#fff9c4;
+      font-size:13px;
+      background: rgba(255,255,255,0.15);
+      padding:12px;
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,0.2);
+    }
+    .toast{
+      position:fixed;
+      left:50%;
+      transform:translateX(-50%);
+      bottom:30px;
+      background:var(--toast-bg);
+      color:var(--toast-color);
+      padding:12px 18px;
+      border-radius:12px;
+      box-shadow:0 8px 30px rgba(0,0,0,0.3);
+      display:none;
+      z-index:9999;
+      font-weight:600;
+    }
+    @media (max-width:420px){
+      .methods{ grid-template-columns:repeat(1,1fr); }
+      .num{ font-size:16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" role="main" aria-labelledby="title">
+    <h1 id="title">Bayar via Dana • GoPay • OVO</h1>
+    <p class="lead">Tekan metode pembayaran untuk menyalin nomor dan lanjut ke aplikasi Anda.</p>
+
+    <div class="number-box" aria-live="polite">
+      <div id="number" class="num">082211408519</div>
+      <button id="copyTop" class="copy-btn" title="Salin nomor">Salin</button>
+    </div>
+
+    <div class="methods" role="list">
+      <div class="method" data-method="Dana" role="button" tabindex="0" aria-label="Salin untuk Dana">
+        <div class="label">Metode</div>
+        <div class="brand">Dana</div>
+      </div>
+      <div class="method" data-method="GoPay" role="button" tabindex="0" aria-label="Salin untuk GoPay">
+        <div class="label">Metode</div>
+        <div class="brand">GoPay</div>
+      </div>
+      <div class="method" data-method="OVO" role="button" tabindex="0" aria-label="Salin untuk OVO">
+        <div class="label">Metode</div>
+        <div class="brand">OVO</div>
+      </div>
+    </div>
+
+    <div class="note">
+      Nomor akan otomatis disalin saat kamu memilih metode pembayaran. ⚠️ JANGAN LUPA SS TRANSAKSI SUPAYA MENJAGA KENYAMANAN MASING MASING!
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">Disalin: 082211408519</div>
+
+  <script>
+    const PAYMENT_NUMBER = "082211408519";
+
+    const numberEl = document.getElementById("number");
+    const toast = document.getElementById("toast");
+    const copyTop = document.getElementById("copyTop");
+
+    numberEl.textContent = PAYMENT_NUMBER;
+
+    function showToast(text){
+      toast.textContent = text;
+      toast.style.display = "block";
+      toast.style.opacity = "1";
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(()=>{
+        toast.style.opacity = "0";
+        setTimeout(()=> toast.style.display = "none", 250);
+      }, 2200);
+    }
+
+    async function copyToClipboard(text){
+      try{
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        showToast("Disalin: " + text);
+      } catch(e){
+        showToast("Gagal menyalin. Silakan salin manual: " + text);
+      }
+    }
+
+    copyTop.addEventListener("click", () => copyToClipboard(PAYMENT_NUMBER));
+    numberEl.addEventListener("click", () => copyToClipboard(PAYMENT_NUMBER));
+
+    document.querySelectorAll(".method").forEach(el => {
+      function handle(){
+        const method = el.dataset.method || "Metode";
+        copyToClipboard(PAYMENT_NUMBER);
+        showToast(method + " — Disalin: " + PAYMENT_NUMBER);
+      }
+      el.addEventListener("click", handle);
+      el.addEventListener("keypress", (e) => {
+        if(e.key === "Enter" || e.key === " ") handle();
+      });
+    });
+  </script>
+</body>
+</html>
